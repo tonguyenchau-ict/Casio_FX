@@ -1,1 +1,2 @@
-Use this file to explain what has changed in your add-on since the previous release. This will be included automatically in the release description when used with GitHub actions.
+Simulates a Casio fx-580VN X scientific calculator combined with Vietnamese school mathematics tools for NVDA.
+Supports Casio-style MENU command sequences, structured Vietnamese math speech, and integration with MathCAT, LaTeX, and MathML.
