@@ -13,33 +13,32 @@ from site_scons.site_tools.NVDATool.utils import _
 # Add-on information variables
 addon_info = AddonInfo(
 	# add-on Name/identifier, internal for NVDA
-	addon_name="addonTemplate",
+	addon_name="casio_fx",
 	# Add-on summary/title, usually the user visible name of the add-on
 	# Translators: Summary/title for this add-on
 	# to be shown on installation and add-on information found in add-on store
-	addon_summary=_("Add-on user visible name"),
+	addon_summary=_("Casio Calculator - Casio FX & School Math"),
 	# Add-on description
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store
-	addon_description=_("""Description for the add-on.
-It can span multiple lines."""),
+	addon_description=_("""Simulates a Casio fx-580VN X scientific calculator combined with Vietnamese school mathematics tools for NVDA.
+Supports Casio-style MENU command sequences, structured Vietnamese math speech, and integration with MathCAT, LaTeX, and MathML."""),
 	# version
-	addon_version="x.y",
+	addon_version="2027.1",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""Changelog for the add-on version.
-It can span multiple lines."""),
+	addon_changelog=_("""Upgraded Casio fx-580VN X MENU command sequences, with support for Ans/A-D memory registers, Degree/Radian angle modes, bilingual Vietnamese/English language switcher, and compatibility including NVDA 2027.1."""),
 	# Author(s)
-	addon_author="name <name@domain.com>",
+	addon_author="NDC Team",
 	# URL for the add-on documentation support
-	addon_url=None,
+	addon_url=https://github.com/tonguyenchau-ict/Casio_FX,
 	# URL for the add-on repository where the source code can be found
-	addon_sourceURL=None,
+	addon_sourceURL=https://github.com/tonguyenchau-ict/Casio_FX,
 	# Documentation file name
 	addon_docFileName="readme.html",
 	# Minimum NVDA version supported (e.g. "2019.3.0", minor version is optional)
-	addon_minimumNVDAVersion=None,
+	addon_minimumNVDAVersion="2026.1.0",
 	# Last NVDA version supported/tested (e.g. "2024.4.0", ideally more recent than minimum version)
-	addon_lastTestedNVDAVersion=None,
+	addon_lastTestedNVDAVersion="2027.1.0",
 	# Add-on update channel (default is None, denoting stable releases,
 	# and for development releases, use "dev".)
 	# Do not change unless you know what you are doing!
@@ -58,7 +57,16 @@ It can span multiple lines."""),
 # pythonSources = ["addon/globalPlugins/*.py"]
 # For more information on SCons Glob expressions please take a look at:
 # https://scons.org/doc/production/HTML/scons-user/apd.html
-pythonSources: list[str] = []
+pythonSources: list[str] = [
+	"addon/installTasks.py",
+	"addon/globalPlugins/casio_fx/*.py",
+	"addon/globalPlugins/casio_fx/engine/*.py",
+	"addon/globalPlugins/casio_fx/engine/vendor/*.py",
+	"addon/globalPlugins/casio_fx/engine/vendor/docmath/*.py",
+	"addon/globalPlugins/casio_fx/i18n/*.py",
+	"addon/globalPlugins/casio_fx/lib/*.py",
+	"addon/globalPlugins/casio_fx/ui/*.py",
+]
 
 # Files that contain strings for translation. Usually your python sources
 i18nSources: list[str] = pythonSources + ["buildVars.py"]
